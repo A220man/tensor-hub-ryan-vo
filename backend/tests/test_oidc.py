@@ -2,6 +2,7 @@
 
 import json
 import pytest
+import re
 
 from backend.app.core.oidc import (
     OIDCSettings,
@@ -11,6 +12,7 @@ from backend.app.core.oidc import (
     _build_auth_url,
     _token_url,
     _revocation_url,
+    generate_code_challenge,
 )
 
 
@@ -140,3 +142,32 @@ class TestAuthURLHelpers:
         )
         ru = _revocation_url(settings)
         assert ru == "http://localhost:8080/realms/tensor-hub/protocol/openid-connect/logout"
+
+
+class TestGenerateCodeChallenge:
+    def test_generate_code_challenge_s256(self):
+        """S256 method produces base64url-encoded SHA256 hash."""
+        code_verifier = "a very long code verifier string for testing"
+        challenge = generate_code_challenge(code_verifier, method="S256")
+        assert isinstance(challenge, str)
+        assert len(challenge) > 0
+        # Verify it's base64url-encoded (no padding, alphanumeric + - _)
+        assert re.match(r"^[A-Za-z0-9_-]+$", challenge)
+
+    def test_generate_code_challenge_plain(self):
+        """Plain method returns the code verifier unchanged."""
+        code_verifier = "test-verifier-42"
+        challenge = generate_code_challenge(code_verifier, method="plain")
+        assert challenge == code_verifier
+
+    def test_generate_code_challenge_deterministic(self):
+        """S256 method produces same output for same input."""
+        code_verifier = "deterministic-test-123"
+        challenge1 = generate_code_challenge(code_verifier, method="S256")
+        challenge2 = generate_code_challenge(code_verifier, method="S256")
+        assert challenge1 == challenge2
+
+    def test_generate_code_challenge_invalid_method(self):
+        """Invalid method raises ValueError."""
+        with pytest.raises(ValueError, match="Unsupported code challenge method"):
+            generate_code_challenge("test", method="invalid")

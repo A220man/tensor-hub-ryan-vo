@@ -63,7 +63,7 @@ Acceptance:
 
 Implementation: `backend/app/core/oidc.py - OIDCSettings, Token, UserInfo, OIDCSession models and helpers`
 
-Tests: `backend/tests/test_oidc.py - OIDC settings and session serialization tests`
+Tests: `backend/tests/test_oidc.py - OIDC settings, session serialization, and PKCE code challenge tests`
 
 ### docker-compose — Docker Compose with Keycloak
 

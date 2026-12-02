@@ -85,7 +85,7 @@
         "backend/app/core/oidc.py - OIDCSettings, Token, UserInfo, OIDCSession models and helpers"
       ],
       "tests": [
-        "backend/tests/test_oidc.py - OIDC settings and session serialization tests"
+        "backend/tests/test_oidc.py - OIDC settings, session serialization, and PKCE code challenge tests"
       ]
     },
     {
