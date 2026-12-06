@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.app.core.config import get_settings
 from backend.app.core.database import init_db
-from backend.app.api import issues, health
+from backend.app.api import issues, health, oidc
 
 settings = get_settings()
 
@@ -22,6 +22,7 @@ app.add_middleware(
 
 app.include_router(health.router)
 app.include_router(issues.router)
+app.include_router(oidc.router)
 
 
 @app.on_event("startup")
