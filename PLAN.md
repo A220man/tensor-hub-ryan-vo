@@ -53,7 +53,7 @@ Tests: `frontend/src/components/IssueCard.test.tsx`, `frontend/src/components/Da
 
 ### auth-oidc — OIDC Authentication with Keycloak
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Keycloak realm configuration
@@ -61,9 +61,9 @@ Acceptance:
 - Frontend PKCE flow with in-memory tokens
 - Role-based access (viewer, operator, admin)
 
-Implementation: `backend/app/core/oidc.py - OIDCSettings, Token, UserInfo, OIDCSession models and helpers`
+Implementation: `backend/app/core/oidc.py - OIDCSettings, Token, UserInfo, OIDCSession models and helpers`, `backend/app/api/oidc.py - Login endpoint initiating PKCE flow`
 
-Tests: `backend/tests/test_oidc.py - OIDC settings, session serialization, and PKCE code challenge tests`
+Tests: `backend/tests/test_oidc.py - OIDC settings, session serialization, PKCE code challenge tests, and login endpoint tests`
 
 ### docker-compose — Docker Compose with Keycloak
 
