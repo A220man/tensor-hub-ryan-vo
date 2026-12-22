@@ -162,28 +162,16 @@ class PHPIssueAnalyzer:
 
     def _extract_error_patterns(self, body: str) -> List[str]:
         patterns = []
-        # Error messages (highest priority - most relevant to the issue)
+        # Error messages
         for match in re.finditer(r"(?:error|warning|notice):\s*(.+?)(?:\n|$)", body, re.IGNORECASE):
-            msg = match.group(1).strip()[:200]
-            if msg:
-                patterns.append(msg)
-        # Function names in backtraces (filter to meaningful names >= 3 chars)
+            patterns.append(match.group(1).strip()[:200])
+        # Function names in backtraces
         for match in re.finditer(r"in\s+(\w+)\s*\(", body):
-            func_name = match.group(1)
-            if len(func_name) >= 3 and func_name not in patterns:
-                patterns.append(func_name)
-        # Specific PHP functions (zend_/php_/ZEND_ prefixed)
-        for func in re.findall(r"\b(zend_\\w+|php_\\w+|ZEND_\\w+)\\b", body):
-            if len(func) >= 8 and func not in patterns:
-                patterns.append(func)
-        # Deduplicate while preserving order, limit to 10
-        seen = set()
-        unique_patterns = []
-        for p in patterns:
-            if p not in seen:
-                seen.add(p)
-                unique_patterns.append(p)
-        return unique_patterns[:10]
+            patterns.append(match.group(1))
+        # Specific PHP functions
+        for func in re.findall(r"\b(zend_\w+|php_\w+|ZEND_\w+)\b", body):
+            patterns.append(func)
+        return list(dict.fromkeys(patterns))[:10]  # Unique, limited
 
     def _detect_php_version(self, body: str) -> Optional[str]:
         """Detect PHP version from issue text."""
