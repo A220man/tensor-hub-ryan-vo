@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.11.1 — bug fix: _extract_error_patterns regex correction and simplification
+
+# Changelog
+
 ## 1.11.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
