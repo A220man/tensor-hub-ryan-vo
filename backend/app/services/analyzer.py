@@ -324,11 +324,6 @@ class PHPIssueAnalyzer:
             30
         )
 
-        return (
-            "Unable to determine specific root cause from available information.",
-            "Provide more details: minimal reproduction code, PHP version, OS, extensions, full stack trace.",
-            30
-        )
 
     def _generate_test_case(
         self,
